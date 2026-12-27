@@ -1,19 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, BellRing, BookOpenText, Files, Gift, Mail, Newspaper, Users } from "lucide-react";
+import { Activity, BellRing, Files, Gift, Mail, Newspaper, Users } from "lucide-react";
 import AdminClient from "./admin-client";
 import { AccessLogPanel } from "@/components/admin/AccessLogPanel";
 import { NewsletterMailer } from "@/components/admin/NewsletterMailer";
 import { PolicyUpdateMailer } from "@/components/admin/PolicyUpdateMailer";
 import { ReferralProgramPanel } from "@/components/admin/ReferralProgramPanel";
 import { SignupNotificationsPanel } from "@/components/admin/SignupNotificationsPanel";
-import { BriefingsAdminPanel } from "@/components/admin/BriefingsAdminPanel";
 import { PublicFileLibraryPanel } from "@/components/admin/PublicFileLibraryPanel";
 import { isFeatureEnabled } from "@/config/features";
 import type { PolicyUpdateSummary } from "@/lib/policy-updates";
 import { cn } from "@/lib/utils";
-import { isCommunityXMonitorBriefingsEnabled } from "@/lib/x-monitor-public";
 
 type AdminTab =
   | "users"
@@ -21,7 +19,6 @@ type AdminTab =
   | "referrals"
   | "updates"
   | "newsletters"
-  | "briefings"
   | "public-files"
   | "access";
 
@@ -67,12 +64,6 @@ const baseTabs: Array<{
     icon: Newspaper,
   },
   {
-    id: "briefings",
-    label: "Topic Briefings",
-    description: "Curate, refresh, review, and publish monitored answers",
-    icon: BookOpenText,
-  },
-  {
     id: "public-files",
     label: "Public files",
     description: "Manage public or members-only resource URLs",
@@ -89,9 +80,7 @@ const baseTabs: Array<{
 export function AdminConsole({ initialUpdates, currentAdminId }: Props) {
   const [activeTab, setActiveTab] = useState<AdminTab>("users");
   const tabs = baseTabs.filter(
-    (tab) =>
-      (tab.id !== "briefings" || isCommunityXMonitorBriefingsEnabled()) &&
-      (tab.id !== "public-files" || isFeatureEnabled("publicFiles")),
+    (tab) => tab.id !== "public-files" || isFeatureEnabled("publicFiles"),
   );
 
   return (
@@ -137,7 +126,6 @@ export function AdminConsole({ initialUpdates, currentAdminId }: Props) {
       {activeTab === "referrals" ? <ReferralProgramPanel /> : null}
       {activeTab === "updates" ? <PolicyUpdateMailer initialUpdates={initialUpdates} /> : null}
       {activeTab === "newsletters" ? <NewsletterMailer /> : null}
-      {activeTab === "briefings" ? <BriefingsAdminPanel /> : null}
       {activeTab === "public-files" && isFeatureEnabled("publicFiles") ? (
         <PublicFileLibraryPanel />
       ) : null}

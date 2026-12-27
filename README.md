@@ -17,7 +17,7 @@ sessions, authorization, infrastructure, configuration, or release controls.
 
 | Workspace | Purpose | Primary boundary |
 | --- | --- | --- |
-| [`apps/community`](apps/community/README.md) | Public/member Community site | X and ZcashMe social-proof membership, X Monitor, ZEC Shelf |
+| [`apps/community`](apps/community/README.md) | Public/member Community site | X and ZcashMe social-proof membership, ZEC Shelf |
 | [`apps/coalition`](apps/coalition/README.md) | Selective policy partner workspace | Manual approval, invitations, groups, letter sign-ons |
 | [`apps/board`](apps/board/README.md) | Private Board governance portal | Required passkeys, recovery magic links, scoped roles, document vault, audit ledger |
 | [`apps/reference`](apps/reference/README.md) | Neutral executable example | Read-only demo with no branded data plane |
@@ -43,7 +43,6 @@ adapters where site policy differs.
 | [`@pgpz/signup-notifications`](packages/signup-notifications/README.md) | Signup notification preferences and delivery flow |
 | [`@pgpz/letter-signons`](packages/letter-signons/README.md) | Provider-neutral campaign and signer contracts |
 | [`@pgpz/zec-shelf`](packages/zec-shelf/README.md) | Reusable resource catalog feature |
-| [`@pgpz/x-monitor-core`](packages/x-monitor-core/README.md) | Pinned framework-neutral X Monitor read client |
 | [`@pgpz/audit-log`](packages/audit-log/README.md) | Tamper-evident audit-chain contracts |
 | [`@pgpz/document-vault`](packages/document-vault/README.md) | Governance document lifecycle and storage contracts |
 

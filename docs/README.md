@@ -15,7 +15,6 @@ implementation guidance.
 | [`architecture.md`](architecture.md) | App/package ownership and dependency direction |
 | [`local-dev.md`](local-dev.md) | Offline DynamoDB Local and MailHog development |
 | [`testing.md`](testing.md) | Focused checks, builds, E2E, and final gates |
-| [`x-monitor-community-integration.md`](x-monitor-community-integration.md) | Current Community X Monitor trust and config boundary |
 | [`../apps/community/docs/social-proof-membership.md`](../apps/community/docs/social-proof-membership.md) | Current Community membership workflow |
 | [`../apps/coalition/docs/manual-approval-membership.md`](../apps/coalition/docs/manual-approval-membership.md) | Current Coalition membership workflow |
 

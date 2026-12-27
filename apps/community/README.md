@@ -11,19 +11,12 @@ Community owns:
 
 - X proof challenge, discovery, verification, rate limits, and membership policy;
 - ZcashMe OAuth/PKCE verification with allowlist or wildcard rollout controls plus an administrator no-write dry run;
-- X Monitor and administrator-managed Topic Briefings integration;
 - the Community ZEC Shelf catalog and access policy;
 - referrals, Community copy/branding/legal identity, and Community infrastructure;
 - the app-local protected member-profile adapter, consent, fields, routes, and
   Community-only vanity namespace;
 - app adapters for shared auth, email, jobs, access log, files, notifications,
   admin UI, and policy-update distribution.
-
-Topic Briefings administration keeps scheduled refresh and member publication
-as independent controls. Topics load collapsed, archive removes them from the
-active administrator inventory, and version history is paged. Administrators
-may permanently delete historical versions, but the currently published
-version is protected.
 
 Current central feature switches enable the protected member directory, ZEC
 Shelf, and public files. Letter sign-ons and the document vault remain disabled.
@@ -60,10 +53,9 @@ for shared-package boundaries.
   SSR compute role through the default AWS credential chain.
 - Community buckets, queues, X credentials, signing secrets, member records,
   and authorization must never be reused by Coalition, Board, or Reference.
+- The X membership check uses Community’s own `X_BEARER_TOKEN` and `X_API_BASE_URL`.
 - Managed `/resources/...` files remain in a private bucket and are authorized
   by app routes. Do not add competing static files under `public/resources`.
-- X Monitor is a separate read/manage API boundary. See
-  [`docs/x-monitor-community-integration.md`](../../docs/x-monitor-community-integration.md).
 
 ## Configuration
 
@@ -72,7 +64,7 @@ for offline development. Do not duplicate the entire variable list here; the
 examples and server validators are authoritative.
 
 Important groups are site/Better Auth, Community table and compute role, email
-tracking/delivery, background jobs, X proof, X Monitor, policy-update storage,
+tracking/delivery, background jobs, X proof, policy-update storage,
 and public-file storage. Production signing secrets must satisfy the root
 production validator and `EMAIL_TRANSPORT` must be `ses`.
 
@@ -109,7 +101,7 @@ memo and PDF links redirect to their public equivalents after a strong visibilit
 read. Coalition's policy-update audience and infrastructure remain separate.
 
 The Community home page focuses on participation, member resources, referrals,
-Signal, X Monitor, and Topic Briefings. Its public archive link does not require a
+and Signal. Its public archive link does not require a
 Community session. The home page does not query or cache memo content.
 
 New policy updates use DOCX as the canonical source. The admin flow uploads the

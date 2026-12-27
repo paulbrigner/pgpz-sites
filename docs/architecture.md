@@ -14,7 +14,7 @@ production separately when a task depends on either.
         +--------------------------+--------------------------+
         |                          |                          |
  apps/community              apps/coalition              apps/board
- X proof, X Monitor,         approval, invites,          private roles,
+ X proof, ZcashMe,           approval, invites,          private roles,
  ZEC Shelf                   groups, sign-ons            vault + audit
         |
  apps/reference (neutral read-only proof of selected package contracts)
@@ -27,7 +27,7 @@ There is no shared runtime process or shared authorization layer.
 
 | App | Membership/auth | App-specific capabilities | Data boundary |
 | --- | --- | --- | --- |
-| Community | Better Auth magic link plus X and ZcashMe social proof | X Monitor, Topic Briefings, ZEC Shelf, referrals | Community table/buckets/queue/compute role |
+| Community | Better Auth magic link plus X and ZcashMe social proof | ZEC Shelf, referrals | Community table/buckets/queue/compute role |
 | Coalition | Better Auth magic link plus manual approval or invitation | policy groups, directory, invitations, letter sign-ons | Coalition table/buckets/queue/compute role |
 | Board | Required user-verified Better Auth passkeys plus single-use magic-link onboarding and controlled recovery | role-scoped governance documents, upcoming/past meetings, individual disclosures with restricted review, manual communications, audit review, and access management | Board auth, access, meeting, document, audit, and storage resources |
 | Reference | externally managed/no attached identity provider | neutral read-only ZEC Shelf and document examples | synthetic/inert by default; never branded resources |
@@ -65,7 +65,6 @@ authorization, routes, brand, and email policy.
 - `@pgpz/public-files`: managed-file repository, delivery/admin handlers, UI.
 - `@pgpz/signup-notifications`: preferences, route handlers, jobs, and UI.
 - `@pgpz/zec-shelf`: catalog domain, client, repository, and safe URL checker.
-- `@pgpz/x-monitor-core`: pinned read-only client snapshot for Community.
 - `@pgpz/email-admin-ui`: shared newsletter administration UI.
 
 ## Dependency direction
@@ -115,7 +114,7 @@ each is enabled. Current notable enablement:
 | Letter sign-ons | no | yes | no | no |
 | Document vault | no | no | yes | no |
 
-Other capabilities such as X Monitor, access logs, email administration, and
+Other capabilities such as access logs, email administration, and
 signup notifications are app-owned integrations and may not use the central
 site-feature switch surface.
 

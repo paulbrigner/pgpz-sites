@@ -76,9 +76,8 @@ export const ZCASHME_VERIFICATION_ALLOWED_EMAILS =
 export const ZCASHME_ADMIN_DRY_RUN_ENABLED =
   process.env.ZCASHME_ADMIN_DRY_RUN_ENABLED === "true";
 
-export const X_BEARER_TOKEN =
-  (process.env.X_BEARER_TOKEN || process.env.XMON_X_API_BEARER_TOKEN) as string | undefined;
-export const X_API_BASE_URL = trimBaseUrl(process.env.X_API_BASE_URL || process.env.XMON_X_API_BASE_URL, "https://api.x.com/2");
+export const X_BEARER_TOKEN = process.env.X_BEARER_TOKEN;
+export const X_API_BASE_URL = trimBaseUrl(process.env.X_API_BASE_URL, "https://api.x.com/2");
 export const X_API_TIMEOUT_MS = parseNumber(process.env.X_API_TIMEOUT_MS) || 15000;
 export const X_PROOF_CHALLENGE_TTL_MINUTES =
   parseNumber(process.env.X_PROOF_CHALLENGE_TTL_MINUTES) || 1440;
