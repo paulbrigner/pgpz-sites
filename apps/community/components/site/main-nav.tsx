@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Activity, Eye, Loader2, Menu, X } from "lucide-react";
+import { Eye, Loader2, Menu, X } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -15,7 +15,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useAppSession } from "@/lib/use-app-session";
 import { useAdminViewMode } from "@/components/admin/AdminViewMode";
-import { isCommunityXMonitorEnabled } from "@/lib/x-monitor-public";
 import { PUBLIC_POLICY_UPDATES_URL } from "@/lib/policy-update-urls";
 import { isFeatureEnabled } from "@/config/features";
 
@@ -38,8 +37,6 @@ export function MainNav() {
   const { data: session, status, signOut } = useAppSession();
   const authenticated = status === "authenticated";
   const isMember = session?.capabilities.member === true;
-  const canAccessXMonitor = session?.capabilities.protectedContent === true;
-  const xMonitorEnabled = isCommunityXMonitorEnabled();
   const { actualIsAdmin, effectiveIsAdmin: isAdmin, viewAsMember, setViewAsMember } = useAdminViewMode();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -93,9 +90,6 @@ export function MainNav() {
         { key: "home", label: "Home", href: "/" },
         { key: "updates", label: "Policy updates", href: PUBLIC_POLICY_UPDATES_URL, external: true },
         { key: "zec-shelf", label: "ZEC Shelf", href: "/zec-shelf" },
-        ...(xMonitorEnabled && canAccessXMonitor
-          ? [{ key: "x-monitor", label: "X Monitor", href: "/x-monitor" }]
-          : []),
         ...(isMember && isFeatureEnabled("memberDirectory")
           ? [{ key: "members", label: "Members", href: "/members" }]
           : []),
@@ -181,17 +175,6 @@ export function MainNav() {
               <NavigationMenuItem>
                 <NavigationMenuLink className={cn(linkClasses, navHrefIsCurrent(pathname, "/zec-shelf") && currentMenuItemClasses)} asChild>
                   <Link href="/zec-shelf" aria-current={navHrefIsCurrent(pathname, "/zec-shelf") ? "page" : undefined}>ZEC Shelf</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ) : null}
-
-            {authenticated && xMonitorEnabled && canAccessXMonitor ? (
-              <NavigationMenuItem>
-                <NavigationMenuLink className={cn(linkClasses, navHrefIsCurrent(pathname, "/x-monitor") && currentMenuItemClasses)} asChild>
-                  <Link href="/x-monitor" aria-current={navHrefIsCurrent(pathname, "/x-monitor") ? "page" : undefined}>
-                    <Activity className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-                    X Monitor
-                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ) : null}

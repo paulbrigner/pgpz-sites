@@ -171,76 +171,13 @@ test("validates optional ZcashMe rollout controls without requiring a canary", (
   );
 });
 
-test("requires a complete server-only X Monitor client when Community enables the feature", () => {
-  const environment = {
-    ...validEnvironment(),
-    SOCIAL_PROOF_AUTOVERIFY_SECRET: "a".repeat(64),
-    NEXT_PUBLIC_XMONITOR_ENABLED: "true",
-    XMONITOR_READ_API_BASE_URL: "https://monitor.example/v1",
-    XMONITOR_READ_CLIENT_ID: "pgpz-community",
-    XMONITOR_READ_CLIENT_SECRET: "x".repeat(43),
-    XMONITOR_READ_TIMEOUT_MS: "10000",
-  };
-  assert.doesNotThrow(() =>
-    validateBrandedProductionEnvironment(environment, {
-      applicationName: "community",
-    }),
-  );
-  assert.throws(
-    () =>
-      validateBrandedProductionEnvironment(
-        {
-          ...environment,
-          XMONITOR_READ_API_BASE_URL: "http://monitor.example/v1",
-          XMONITOR_READ_CLIENT_ID: "INVALID CLIENT",
-          XMONITOR_READ_CLIENT_SECRET: "weak",
-          XMONITOR_READ_TIMEOUT_MS: "99999",
-        },
-        { applicationName: "community" },
-      ),
-    /credential-free HTTPS URL[\s\S]*XMONITOR_READ_CLIENT_ID is invalid[\s\S]*XMONITOR_READ_CLIENT_SECRET must contain at least 32 bytes[\s\S]*XMONITOR_READ_TIMEOUT_MS must be an integer/,
-  );
-});
-
-test("requires a distinct server-only manage client when Community enables Topic Briefings", () => {
-  const environment = {
-    ...validEnvironment(),
-    SOCIAL_PROOF_AUTOVERIFY_SECRET: "a".repeat(64),
-    NEXT_PUBLIC_XMONITOR_ENABLED: "true",
-    NEXT_PUBLIC_XMONITOR_BRIEFINGS_ENABLED: "true",
-    XMONITOR_READ_API_BASE_URL: "https://monitor.example/v1",
-    XMONITOR_READ_CLIENT_ID: "pgpz-community",
-    XMONITOR_READ_CLIENT_SECRET: "x".repeat(43),
-    XMONITOR_READ_TIMEOUT_MS: "10000",
-    XMONITOR_BRIEFINGS_ADMIN_CLIENT_ID: "pgpz-community-briefings-admin",
-    XMONITOR_BRIEFINGS_ADMIN_CLIENT_SECRET: "y".repeat(43),
-    XMONITOR_BRIEFINGS_ADMIN_TIMEOUT_MS: "15000",
-  };
-  assert.doesNotThrow(() =>
-    validateBrandedProductionEnvironment(environment, { applicationName: "community" }),
-  );
-  assert.throws(
-    () => validateBrandedProductionEnvironment(
-      {
-        ...environment,
-        XMONITOR_BRIEFINGS_ADMIN_CLIENT_ID: environment.XMONITOR_READ_CLIENT_ID,
-        XMONITOR_BRIEFINGS_ADMIN_CLIENT_SECRET: environment.XMONITOR_READ_CLIENT_SECRET,
-        XMONITOR_BRIEFINGS_ADMIN_TIMEOUT_MS: "60000",
-      },
-      { applicationName: "community" },
-    ),
-    /CLIENT_ID must differ[\s\S]*CLIENT_SECRET must differ[\s\S]*ADMIN_TIMEOUT_MS must be an integer/,
-  );
-  assert.throws(
-    () => validateBrandedProductionEnvironment(
-      {
-        ...environment,
-        NEXT_PUBLIC_XMONITOR_ENABLED: "false",
-      },
-      { applicationName: "community" },
-    ),
-    /requires NEXT_PUBLIC_XMONITOR_ENABLED/,
-  );
+test("Community only serializes its own X social proof configuration", () => {
+  for (const path of ["tooling/write-amplify-env.mjs", "apps/community/amplify.yml"]) {
+    const source = readFileSync(resolve(repositoryRoot, path), "utf8");
+    assert.match(source, /X_BEARER_TOKEN/);
+    assert.match(source, /X_API_BASE_URL/);
+    assert.doesNotMatch(source, /XMONITOR_|XMON_X_API_/);
+  }
 });
 
 test("keeps long-lived AWS, SMTP, and NextAuth credentials out of production serialization", () => {

@@ -18,10 +18,6 @@ import { CommunityPublicHome } from "@/components/home/CommunityPublicHome";
 import { isFeatureEnabled } from "@/config/features";
 import { REFERRAL_QUERY_PARAM, normalizeReferralCode } from "@/lib/referral-code";
 import { useAppSession } from "@/lib/use-app-session";
-import {
-  isCommunityXMonitorBriefingsEnabled,
-  isCommunityXMonitorEnabled,
-} from "@/lib/x-monitor-public";
 
 type ProofStatus = {
   membershipStatus: "active" | "none";
@@ -148,8 +144,6 @@ export default function HomeClient() {
   const activeFromSession = sessionUser?.membershipStatus === "active";
   const activeFromStatus = proofStatus?.membershipStatus === "active";
   const isMember = activeFromSession || activeFromStatus;
-  const xMonitorEnabled = isCommunityXMonitorEnabled();
-  const xMonitorBriefingsEnabled = isCommunityXMonitorBriefingsEnabled();
   const personalHomeEnabled = isFeatureEnabled("personalHome");
   const showOnboardingFirst = authenticated && !isMember;
   const verifiedAt =
@@ -525,8 +519,6 @@ export default function HomeClient() {
             <CommunityPersonalHome
               displayName={displayName}
               memberSince={formatMemberSince(verifiedAt)}
-              xMonitorEnabled={xMonitorEnabled}
-              xMonitorBriefingsEnabled={xMonitorBriefingsEnabled}
             />
           ) : null}
 
@@ -781,11 +773,7 @@ export default function HomeClient() {
           ) : null}
 
           {isMember && !personalHomeEnabled ? (
-            <CommunityMemberResources
-              resources={memberResources}
-              xMonitorEnabled={xMonitorEnabled}
-              xMonitorBriefingsEnabled={xMonitorBriefingsEnabled}
-            />
+            <CommunityMemberResources resources={memberResources} />
           ) : null}
 
           {!isMember || !personalHomeEnabled ? (

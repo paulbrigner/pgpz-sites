@@ -29,8 +29,6 @@ describe("CommunityPersonalHome", () => {
       <CommunityPersonalHome
         displayName="Paul"
         memberSince="June 13, 2026"
-        xMonitorEnabled
-        xMonitorBriefingsEnabled
       />,
     );
 
@@ -39,34 +37,11 @@ describe("CommunityPersonalHome", () => {
     expect(screen.getByRole("link", { name: /Visit the public archive/ })).toHaveAttribute("href", "https://pgpz.org/updates");
     expect(screen.getByRole("link", { name: /Invite someone/ })).toHaveAttribute("href", "/settings/profile#member-recruitment");
     expect(screen.getByRole("link", { name: /Open Signal/ })).toHaveAttribute("href", expect.stringContaining("https://signal.group/"));
-    expect(screen.getByRole("link", { name: /Topic Briefings/ })).toHaveAttribute(
-      "href",
-      "/x-monitor/briefings",
-    );
-    expect(screen.getByRole("link", { name: /X Monitor/ })).toHaveAttribute(
-      "href",
-      "/x-monitor",
-    );
+    expect(screen.queryByRole("link", { name: /Topic Briefings|X Monitor/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ZEC Shelf/ })).toHaveAttribute(
       "href",
       "/zec-shelf",
     );
     expect(screen.getByRole("heading", { name: "Invite prospective members" })).toBeVisible();
-  });
-
-  it("omits disabled intelligence actions without hiding the rest of the dashboard", () => {
-    render(
-      <CommunityPersonalHome
-        displayName="Member"
-        memberSince="July 1, 2026"
-        xMonitorEnabled={false}
-        xMonitorBriefingsEnabled={false}
-      />,
-    );
-
-    expect(screen.queryByRole("link", { name: /Topic Briefings/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /X Monitor/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /ZEC Shelf/ })).toBeVisible();
-    expect(screen.getByRole("link", { name: /Visit the public archive/ })).toBeVisible();
   });
 });

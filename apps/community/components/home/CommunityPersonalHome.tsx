@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
   BadgeCheck,
-  BookOpenText,
   ExternalLink,
   LibraryBig,
   MessageCircle,
@@ -31,43 +29,10 @@ const iconFrame =
 export function CommunityPersonalHome({
   displayName,
   memberSince,
-  xMonitorEnabled,
-  xMonitorBriefingsEnabled,
 }: {
   displayName: string;
   memberSince: string;
-  xMonitorEnabled: boolean;
-  xMonitorBriefingsEnabled: boolean;
 }) {
-  const quickActions = [
-    ...(xMonitorBriefingsEnabled
-      ? [{
-          href: "/x-monitor/briefings",
-          eyebrow: "Policy context",
-          title: "Topic Briefings",
-          description: "Read curated, evidence-linked answers.",
-          icon: BookOpenText,
-        }]
-      : []),
-    ...(xMonitorEnabled
-      ? [{
-          href: "/x-monitor",
-          eyebrow: "Community intelligence",
-          title: "X Monitor",
-          description: "Review summaries, trends, and significant posts.",
-          icon: Activity,
-        }]
-      : []),
-    {
-      href: "/zec-shelf",
-      eyebrow: "Member library",
-      title: "ZEC Shelf",
-      description: "Browse useful Zcash research, tools, and references.",
-      icon: LibraryBig,
-    },
-
-  ];
-
   return (
     <PersonalHome aria-label="Your PGPZ Community home">
       <PersonalHomeHeader
@@ -105,31 +70,24 @@ export function CommunityPersonalHome({
       <PersonalHomeGrid>
         <PersonalHomeColumn className="lg:col-span-7">
           <PersonalHomePanel
-            eyebrow="Choose your path"
-            title="Quick actions"
-            description="Move directly into the Community tools that are ready now."
+            eyebrow="Member library"
+            title="Community resources"
             className="community-personal-home__panel"
           >
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              {quickActions.map(({ href, eyebrow, title, description, icon: Icon }) => (
-                <PersonalHomeAction
-                  key={href}
-                  href={href}
-                  eyebrow={eyebrow}
-                  title={title}
-                  description={description}
-                  className="border-[rgba(71,85,105,0.24)] text-[var(--brand-ink)] hover:border-[rgba(71,85,105,0.62)]"
-                  leading={(
-                    <span className={iconFrame}>
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  )}
-                  trailing={<ArrowRight className="h-4 w-4 text-[var(--brand-denim)]" aria-hidden="true" />}
-                />
-              ))}
-            </div>
+            <PersonalHomeAction
+              href="/zec-shelf"
+              eyebrow="Research, tools, and references"
+              title="ZEC Shelf"
+              description="Browse useful Zcash resources."
+              className="border-[rgba(71,85,105,0.24)] text-[var(--brand-ink)] hover:border-[rgba(71,85,105,0.62)]"
+              leading={(
+                <span className={iconFrame}>
+                  <LibraryBig className="h-5 w-5" aria-hidden="true" />
+                </span>
+              )}
+              trailing={<ArrowRight className="h-4 w-4 text-[var(--brand-denim)]" aria-hidden="true" />}
+            />
           </PersonalHomePanel>
-
 
           <ReferralInviteCard />
         </PersonalHomeColumn>
